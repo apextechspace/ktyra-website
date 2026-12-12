@@ -28,6 +28,7 @@ let currentPage = '';
 const layout = source('resources/views/components/site-layout.blade.php');
 
 mkdirSync(output, { recursive: true });
+cpSync(join(root, 'public/images'), join(output, 'images'), { recursive: true });
 cpSync(join(root, 'public/css'), join(output, 'css'), { recursive: true });
 cpSync(join(root, 'public/js'), join(output, 'js'), { recursive: true });
 cpSync(join(root, 'public/brand'), join(output, 'brand'), { recursive: true });

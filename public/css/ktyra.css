@@ -13,3 +13,6 @@
 @keyframes academy-drift{50%{transform:translateY(-15px)}}
 @media(max-width:760px){.academy-mark-wrap{width:min(74vw,360px)}}
 @media(prefers-reduced-motion:reduce){.academy-mark-wrap{animation:none}}
+
+.project-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% center; }
+.project-photo + .project-info { z-index: 1; background: #091323ee; padding: 16px 20px; }
