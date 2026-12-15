@@ -26,26 +26,18 @@ php artisan serve
 
 Open http://127.0.0.1:8000. To develop compiled frontend assets, use `npm run dev` alongside the application.
 
-## Website files
+## Company website
 
-- Homepage: `resources/views/pages/home.blade.php`
-- Homepage route: `routes/web.php`
-- Website design system: `public/css/ktyra.css`
-- Carousel & mobile interactions: `public/js/ktyra.js`
+All eight pages in `resources/views/pages` use `resources/views/components/site-layout.blade.php`. Each route also builds to a static directory with `npm run build:preview` for Vercel. The static exporter supports the Blade patterns used here. Extend it when introducing new directives, and check both builds.
 
-The five-scene homepage introduces KTYRA, engineering, cybersecurity, AI & automation, and KTYRA Academy. Selected Work previews are illustrative placeholders, not claims about published client engagements.
+The geometric K has three rendered finishes. The cobalt image loads first. Inter is served locally with its license in `public/brand`. The Market and Send visuals illustrate products under development.
 
-**Assets:** Earth is currently loaded from https://umbs.ng/wp-content/uploads/2026/10/earth.png. Before production, host an optimized approved copy under `public/` and use a relative URL.
+## Contact and release
 
-**Status:** Application scaffold committed. Dependencies are not installed in this repository, and the running website has not yet been validated or deployed. Do not treat this as production-ready. The contact CTA is disabled until a verified KTYRA inquiry destination is configured.
+- Configure `KTYRA_PHONE` in the hosting environment with the verified public phone number, using international digits without a leading zero. The public call link is omitted when empty. Keep personal lines out of source control. Changing the number requires a fresh static build or refreshed Laravel configuration.
+- Set `KTYRA_SITE_URL` to the official HTTPS origin on static builds so the link preview image uses an absolute URL. For Laravel, configure `APP_URL` and the production host.
+- Run `npm run build:preview && node scripts/check-preview.mjs` with the same environment for both commands. Check phone and desktop navigation, call routing on a real device, brief export and the social preview before release.
+- The brief generator runs in the browser. It has no inbox, persistence or automated delivery. Enable a WhatsApp link only after the dedicated business number is active.
+- For launch, verify the domain and HTTPS, replace the temporary contact with the company line, approve content and merge the reviewed version. Announce services first. Keep the product pilot and prototype labelled until onboarding is available.
 
-## Next milestones
-
-- Verify the install, review browser performance and accessibility
-- Split Blade into reusable layout and components
-- Add dedicated About, Services, Solutions, Selected Work, Academy, Insights and Contact pages
-- Add editable CMS content and secure contact delivery
-- Configure analytics, SEO, images and deployment pipeline
-- Deploy staging with HTTPS and run mobile/browser QA
-
-Never commit `.env`, credentials, or client information.
+Never commit `.env`, credentials or customer data.

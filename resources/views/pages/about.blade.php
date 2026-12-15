@@ -1,6 +1,15 @@
-<x-site-layout title="About" description="Learn what drives KTYRA Technologies: innovation, thoughtful software engineering and security.">
-<div class="inner-page"><section class="inner-hero"><p class="eyebrow">ABOUT KTYRA / OUR POINT OF VIEW</p><h1>Technology.<br><em>With purpose.</em></h1><p>We believe the best digital products aren't merely impressive to look at. They're thoughtfully built, dependable in use and valuable to the people they serve.</p></section>
-<section class="wide-section split-section"><div><p class="section-label">OUR PHILOSOPHY</p><h2>Make bold ideas<br><span>work beautifully.</span></h2><p>Our work sits where software engineering, security, intelligent automation and education meet. We approach each challenge with curiosity, technical discipline and a focus on what matters.</p><p>Rather than chasing every trend, we choose technologies that help create useful, maintainable products.</p></div><figure class="photo-frame"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=82" alt="People collaborating over a laptop" loading="lazy" width="1100" height="750"><figcaption>Illustrative photography · Unsplash</figcaption></figure></section>
-<section class="wide-section" style="background:#0c1523"><p class="section-label">OUR PRINCIPLES</p><h2>Innovate.<br>Build. Secure.</h2><div class="story-grid"><article class="story-tile"><span class="index">01 / INNOVATE</span><h3>Ask better questions.</h3><p>Discover useful approaches and challenge assumptions.</p></article><article class="story-tile"><span class="index">02 / BUILD</span><h3>Ship with intention.</h3><p>Turn concepts into well-crafted products people can use.</p></article><article class="story-tile"><span class="index">03 / SECURE</span><h3>Engineer for trust.</h3><p>Protect the systems and information that matter.</p></article></div></section>
-<section class="inner-cta"><p class="section-label">WORK WITH KTYRA</p><h2>We're here for<br><span>meaningful challenges.</span></h2><a href="{{ route('contact') }}" class="button primary">Let's collaborate ↗</a></section>
-</div></x-site-layout>
+<x-site-layout title="About us" description="Get to know KTYRA Technologies Ltd, a Nigerian software, cybersecurity and training company.">
+<div class="wash"><section class="wrap split section feature">
+  <div><p class="label">About us</p><h1>We’re<br>KTYRA<em>.</em></h1><p>KTYRA Technologies Ltd is a Nigerian technology company. We build software for businesses, help teams protect their systems and teach people how to use technology in their work.</p><a href="{{ route('work') }}" class="textlink">See what we’re building</a></div>
+  <img src="{{ asset('images/graphite.webp') }}" width="1120" height="1120" alt="The KTYRA symbol in graphite">
+</section></div><div class="wrap rows">
+  <section id="design" class="row">
+    <h2>How we design</h2>
+    <div><p>A vendor sharing a shop link and a receptionist checking a guest in have something in common. Both need software that works quickly in front of a customer. We start there, then design the tools behind the scenes.</p><a class="textlink" href="{{ route('solutions') }}">See examples</a></div>
+  </section>
+  <section id="teach" class="row">
+    <h2>Why we teach</h2>
+    <div><p>Software is more useful when the people running it can make decisions independently. Through KTYRA Academy, we bring that same hands-on approach to teams and classrooms.</p><a class="textlink" href="{{ route('academy') }}">Explore the Academy</a></div>
+  </section>
+</div>
+</x-site-layout>

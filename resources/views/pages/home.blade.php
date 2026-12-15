@@ -1,44 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080c15">
-<link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-<meta name="description" content="KTYRA Technologies engineers software, intelligent automation, and secure digital experiences.">
-<title>KTYRA Technologies — Innovate. Build. Secure.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/ktyra.css') }}">
-<script defer src="{{ asset('js/ktyra.js') }}"></script>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-<a href="{{ route('home') }}" class="wordmark" aria-label="KTYRA Technologies home"><img class="brand-logo" src="{{ asset('brand/ktyra-mark-light.svg') }}" alt="" width="46" height="46" decoding="async"><span>KTYRA <small>TECHNOLOGIES</small></span></a>
-<nav class="nav-desktop" aria-label="Main navigation"><a href="{{ route('services') }}">Services</a><a href="{{ route('solutions') }}">Solutions</a><a href="{{ route('work') }}">Work</a><a href="{{ route('insights') }}">Insights</a><a href="{{ route('academy') }}">Academy</a><a href="{{ route('about') }}">About</a><a href="{{ route('contact') }}" class="nav-cta">Start a project ↗</a></nav>
-<button class="menu-button" aria-label="Toggle navigation" aria-controls="mobile-nav" aria-expanded="false" type="button">☰</button>
-</header>
-<nav id="mobile-nav" class="nav-mobile" aria-label="Mobile navigation" hidden><a href="{{ route('services') }}">Services</a><a href="{{ route('work') }}">Selected Work</a><a href="{{ route('academy') }}">Academy</a><a href="{{ route('about') }}">About</a><a href="{{ route('contact') }}">Start a project</a></nav>
-<main id="main">
-<section class="hero" id="home" aria-label="KTYRA Technologies introduction">
-<div class="hero-grain" aria-hidden="true"></div>
-<div class="hero-grid" aria-hidden="true"></div>
-<div class="slides" id="heroSlides">
-<article class="slide is-active" aria-hidden="false" data-slide="0"><div class="slide-image earth-wrap"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><img class="earth" src="https://umbs.ng/wp-content/uploads/2026/10/earth.png" alt="Earth viewed from space" fetchpriority="high"></div><div class="slide-copy"><p class="eyebrow">GLOBAL VISION / KTYRA TECHNOLOGIES</p><h1>We engineer<br><em>what's next.</em></h1><p class="hero-desc">Ideas deserve more than ordinary execution. We design, build, and secure ambitious digital products for the world ahead.</p><div class="buttons"><a class="button primary" href="#services">Explore our expertise <span>↗</span></a><a class="button outline" href="#work">See selected work <span>↗</span></a></div></div></article>
-<article class="slide" aria-hidden="true" data-slide="1" inert><div class="slide-image scene engineering" aria-hidden="true"><div class="scene-window"><div class="window-header">◉ &nbsp; KTYRA / ENGINEERING</div><div class="code-row w1"></div><div class="code-row w2"></div><div class="code-row w3"></div><div class="code-row w4"></div><div class="code-row w5"></div></div></div><div class="slide-copy"><p class="eyebrow">01 / SOFTWARE ENGINEERING</p><h1>Designed to<br><em>do more.</em></h1><p class="hero-desc">Exceptional websites, web platforms, mobile applications, and reliable APIs — built around real business needs.</p><div class="buttons"><a class="button primary" href="#services">Explore engineering <span>↗</span></a></div></div></article>
-<article class="slide" aria-hidden="true" data-slide="2" inert><div class="slide-image scene security" aria-hidden="true"><div class="shield"><span>◇</span></div></div><div class="slide-copy"><p class="eyebrow">02 / CYBERSECURITY</p><h1>Built strong.<br><em>Built secure.</em></h1><p class="hero-desc">Security is not an afterthought. We engineer resilient digital systems with protection at their foundation.</p><div class="buttons"><a class="button primary" href="#services">Explore security <span>↗</span></a></div></div></article>
-<article class="slide" aria-hidden="true" data-slide="3" inert><div class="slide-image scene intelligence" aria-hidden="true"><div class="neural one"></div><div class="neural two"></div><div class="neural three"></div><div class="neural four"></div><div class="neural center">✳</div></div><div class="slide-copy"><p class="eyebrow">03 / AI & AUTOMATION</p><h1>Intelligence<br><em>in motion.</em></h1><p class="hero-desc">From practical AI integrations to intelligent workflows, we build systems that help teams move smarter.</p><div class="buttons"><a class="button primary" href="#services">Explore automation <span>↗</span></a></div></div></article>
-<article class="slide" aria-hidden="true" data-slide="4" inert><div class="slide-image scene learning" aria-hidden="true"><div class="academy-mark-wrap"><img class="academy-mark" src="{{ asset('brand/ktyra-mark-light.svg') }}" alt="" width="520" height="520" decoding="async"></div></div><div class="slide-copy"><p class="eyebrow">04 / KTYRA ACADEMY</p><h1>Learn today.<br><em>Build tomorrow.</em></h1><p class="hero-desc">Our vision is to help the next generation of builders learn through practical work, curiosity, and real projects.</p><div class="buttons"><a class="button primary" href="#academy">Explore the Academy <span>↗</span></a></div></div></article>
-</div>
-<div class="hero-bottom"><span class="hero-caption">INNOVATE <i>•</i> BUILD <i>•</i> SECURE</span><div class="slider-controls" role="group" aria-label="Hero slides"><button type="button" class="arrow" id="prev" aria-label="Previous slide">←</button><div class="dots" id="dots"></div><button type="button" class="arrow" id="next" aria-label="Next slide">→</button><span class="counter" id="counter">01 / 05</span></div></div><div class="hero-timer" id="timer" aria-hidden="true"></div>
+<x-site-layout title="Software, AI and cybersecurity" description="KTYRA Technologies is a Nigerian technology company building web and mobile applications, automating workflows and teaching digital skills.">
+<section class="hero">
+  <div class="wrap stage">
+    <div class="intro">
+      <h1><span>Innovate.</span> <span>Build.</span> <span>Secure.</span></h1>
+      <p>KTYRA Technologies builds software, automates everyday work with AI and protects your digital systems.</p>
+      <div class="actions">
+        <a class="pill primary" href="{{ route('contact') }}">Start a project</a>
+        <a class="pill outline" href="{{ route('work') }}">Explore our work</a>
+      </div>
+    </div>
+    <div class="exhibit">
+      <div class="object">
+        <img width="1560" height="1560" fetchpriority="high" alt="KTYRA’s geometric K in cobalt blue and silver glass" src="{{ asset('images/mark.webp') }}">
+      </div>
+      <div class="finishes" role="group" aria-label="Logo finish">
+        <button aria-label="Cobalt blue" title="Cobalt blue" aria-pressed="true" data-src="{{ asset('images/mark.webp') }}"></button>
+        <button aria-label="Titanium" title="Titanium" aria-pressed="false" data-src="{{ asset('images/titanium.webp') }}"></button>
+        <button aria-label="Graphite" title="Graphite" aria-pressed="false" data-src="{{ asset('images/graphite.webp') }}"></button>
+      </div>
+    </div>
+  </div>
 </section>
-<div class="marquee"><div>SOFTWARE ENGINEERING <b>✳</b> DIGITAL PRODUCTS <b>✳</b> CYBERSECURITY <b>✳</b> AI & AUTOMATION <b>✳</b> KTYRA ACADEMY <b>✳</b> SOFTWARE ENGINEERING <b>✳</b> DIGITAL PRODUCTS <b>✳</b> CYBERSECURITY <b>✳</b> AI & AUTOMATION <b>✳</b> KTYRA ACADEMY <b>✳</b></div></div>
-<section class="section services" id="services"><p class="section-label">01 / OUR EXPERTISE</p><div class="section-intro"><h2>Complex challenges.<br><span>Beautifully engineered.</span></h2><p>We bring design, software engineering, AI, and security together to build digital products that make a difference.</p></div><div class="service-grid"><article class="service-card"><span>CAPABILITY / 01</span><div class="card-glyph">⌘</div><h3>Software Engineering</h3><p>Purpose-built websites, mobile applications, APIs, dashboards and enterprise platforms.</p></article><article class="service-card"><span>CAPABILITY / 02</span><div class="card-glyph">◇</div><h3>Security & Infrastructure</h3><p>Security-conscious architecture, application hardening, infrastructure and technical guidance.</p></article><article class="service-card"><span>CAPABILITY / 03</span><div class="card-glyph">✳</div><h3>AI & Automation</h3><p>Practical AI integrations and connected workflows that help businesses operate intelligently.</p></article></div></section>
-<section class="section work" id="work"><p class="section-label">02 / SELECTED WORK</p><div class="section-intro"><h2>Proof lives<br><span>in the build.</span></h2><p>Work that solves operational challenges. Detailed public case studies will appear after client approval.</p></div><div class="project-grid"><article class="project"><img class="project-photo" src="/images/hospitality-reception.webp" alt="" loading="lazy" width="1000" height="563"><div class="project-info"><span>HOSPITALITY / DIGITAL SYSTEMS</span><h3>Connected booking & operations</h3><p>Keep reservations, deposits and room availability in one place, from booking to check-in.</p></div></article><article class="project"><div class="project-pattern pattern-two"></div><div class="project-info"><span>INTELLIGENT SYSTEMS / AUTOMATION</span><h3>Workflows that work smarter</h3><p>Connected tools that reduce repetitive work and simplify operations.</p></div></article></div></section>
-<section class="section academy" id="academy"><span class="academy-letter" aria-hidden="true">K</span><p class="section-label">03 / KTYRA ACADEMY</p><h2>Knowledge is<br>the next frontier.</h2><p>Technology moves forward when people do. Our Academy is built around practical skills, curiosity, and learning through creation.</p><div class="tags"><span>LEARN</span><span>BUILD</span><span>GROW</span></div><p class="disclosure">Academy programs and enrollment information will be announced when available.</p></section>
-<section class="section process" id="process"><p class="section-label">04 / OUR APPROACH</p><h2>Every detail.<br>By design.</h2><div class="steps"><article><span>01 / DISCOVER</span><h3>Understand</h3><p>Clarify the real challenges, goals, and constraints.</p></article><article><span>02 / DESIGN</span><h3>Architect</h3><p>Plan elegant experiences and robust foundations.</p></article><article><span>03 / BUILD</span><h3>Engineer</h3><p>Implement with precision, testing, and security.</p></article><article><span>04 / EVOLVE</span><h3>Improve</h3><p>Deploy, observe, and refine based on real use.</p></article></div></section>
-<section class="section contact" id="contact"><p class="section-label">05 / LET'S COLLABORATE</p><h2>Have an idea?<br><span>Make it real.</span></h2><p>Tell us what you're building. The project inquiry form will be enabled when the Laravel backend is connected.</p><a href="{{ route('contact') }}" class="button primary">Discuss a project ↗</a></section>
-</main><footer><div class="footer-brand"><img class="footer-logo" src="{{ asset('brand/ktyra-mark-light.svg') }}" alt="" width="49" height="49" decoding="async"><div><strong>KTYRA TECHNOLOGIES</strong><small>INNOVATE • BUILD • SECURE</small></div></div><nav aria-label="Footer"><a href="{{ route('services') }}">Services</a><a href="{{ route('solutions') }}">Solutions</a><a href="{{ route('work') }}">Work</a><a href="{{ route('insights') }}">Insights</a><a href="{{ route('academy') }}">Academy</a><a href="{{ route('contact') }}">Contact</a></nav><span>© {{ date('Y') }} KTYRA Technologies</span></footer>
-</body>
-</html>
+<nav class="specialties" aria-label="Our expertise">
+  <div class="wrap"><a href="{{ route('services') }}#software"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 10-6 6 6 6m12-12 6 6-6 6M19 5l-6 22"/></svg>Software engineering</a>
+    <a href="{{ route('services') }}#ai"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4c1.8 9 3 10.2 12 12-9 1.8-10.2 3-12 12C12.2 19 11 17.8 2 16 11 14.2 12.2 13 14 4Zm11-2v8m-4-4h8"/></svg>AI & automation</a>
+    <a href="{{ route('services') }}#security"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 11 4v8q0 9-11 14Q5 24 5 15V7Z"/><path d="m11 16 3 3 7-7"/></svg>Cybersecurity</a>
+    <a href="{{ route('academy') }}"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 16 5l14 7-14 7ZM7 15v8q9 6 18 0v-8M29 13v9"/></svg>KTYRA Academy</a></div>
+</nav>
+<section class="wrap section">
+  <div class="heading"><div><p class="label">In development</p><h2>Inside KTYRA<span>.</span></h2></div><a class="textlink" href="{{ route('work') }}">Explore the products</a></div>
+  <div class="pair">
+    <a class="project" href="{{ route('work') }}#market"><div class="cover market" aria-hidden="true">
+    <div class="store"><b>Market<span>.</span></b><small>THE DAILY EDIT</small>
+      <div><img loading="lazy" src="{{ asset('images/market-0.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-1.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-2.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-3.webp') }}" alt=""></div>
+    </div>
+  </div>
+      <h3>KTYRA Market</h3><p>A storefront you can share and a marketplace where people can find you.</p>
+    </a>
+    <a class="project" href="{{ route('work') }}#send"><div class="cover send" aria-hidden="true">
+    <svg viewBox="0 0 500 360" fill="none">
+      <defs>
+        <linearGradient id="ice" x2=".65" y2=".95"><stop stop-color="#fff"/><stop offset="1" stop-color="#b4d5ff"/></linearGradient>
+        <linearGradient id="fold" x2=".8" y2=".5"><stop stop-color="#1e58f5"/><stop offset="1" stop-color="#95c4ff"/></linearGradient>
+      </defs>
+      <path d="m50 147 392-96-184 186z" fill="url(#ice)"/>
+      <path d="m164 194 278-143-239 247z" fill="url(#fold)"/>
+      <path d="m201 229 2 69 88-56z" fill="#0b309d"/>
+      <path d="m201 229 241-178-117 249z" fill="url(#ice)"/>
+      <path d="m50 147 392-96-117 249" stroke="white" stroke-width="2"/>
+    </svg>
+  </div>
+      <h3>KTYRA Send</h3><p>An email builder for teams that design and review campaigns together.</p>
+    </a>
+  </div>
+</section>
+<section class="wash">
+  <div class="wrap section split">
+    <div class="sculpture"><img loading="lazy" width="1150" height="1150" src="{{ asset('images/loop.webp') }}" alt=""></div>
+    <div><p class="label">Our approach</p><h2>How we work<span>.</span></h2>
+      <details open><summary>Understand the problem</summary><p>We walk through a real task with the people who do it. Together we pick the first improvement worth building.</p></details>
+<details ><summary>Build a working version</summary><p>You try a working version on your own devices before we expand the scope. Your feedback shapes the next release.</p></details>
+<details ><summary>Protect and hand over</summary><p>We review access, test important workflows and walk your team through how to run and maintain the system.</p></details>
+      <a href="{{ route('services') }}" class="textlink">See our services</a>
+    </div>
+  </div>
+</section>
+</x-site-layout>
