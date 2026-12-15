@@ -1,8 +1,12 @@
-<x-site-layout title="Insights" description="Engineering notes, practical ideas and upcoming perspectives from KTYRA Technologies.">
-<div class="inner-page">
-<section class="inner-hero"><p class="eyebrow">INSIGHTS / IDEAS IN PRACTICE</p><h1>Think deeper.<br><em>Build better.</em></h1><p>A space for the engineering decisions, security considerations, design thinking and new possibilities behind the products we build.</p></section>
-<section class="wide-section"><div class="section-intro"><h2>Our knowledge<br><span>journal is taking shape.</span></h2><p>We value useful, evidence-based writing. Articles will be published here after editorial review—rather than displaying invented post dates or authors.</p></div>
-<div class="insights-feature"><div class="insights-visual" aria-hidden="true"><span>⌘</span><i class="insights-orbit one"></i><i class="insights-orbit two"></i></div><div class="insights-copy"><p class="section-label">WHAT TO EXPECT</p><h3>Ideas that connect engineering and impact.</h3><p>Expect practical explainers, behind-the-build discussions, and responsible perspectives on how digital products are designed and secured.</p><span class="insight-status">Editorial content in preparation</span></div></div></section>
-<section class="wide-section section-dark"><p class="section-label">EDITORIAL PILLARS</p><h2>What we'll<br><span>be exploring.</span></h2><div class="story-grid"><article class="story-tile"><span class="index">01 / ENGINEERING</span><h3>Building better software</h3><p>Architecture, developer workflows and the small decisions that improve reliability.</p></article><article class="story-tile"><span class="index">02 / SECURITY</span><h3>Designing for trust</h3><p>Practical security principles explained with clarity, not unnecessary jargon.</p></article><article class="story-tile"><span class="index">03 / INTELLIGENCE</span><h3>Responsible automation</h3><p>Human-in-the-loop systems, useful AI applications and thoughtful integration.</p></article></div></section>
-<section class="inner-cta"><p class="section-label">STAY CURIOUS</p><h2>Good ideas<br><span>are worth sharing.</span></h2><p>Our first original articles are being prepared. There is no live newsletter subscription yet.</p><a class="button primary" href="{{ route('services') }}">Explore our expertise ↗</a></section>
-</div></x-site-layout>
+<x-site-layout title="Field notes" description="Product decisions behind storefronts, pickup orders and email drafts at KTYRA.">
+<div class="wash"><div class="wrap lead"><p class="label">Field notes</p><h1>Behind the work<em>.</em></h1><p>Short notes on the choices shaping our products.</p></div></div><div class="wrap rows">
+  <section id="orders" class="row">
+    <h2>Who owns a pickup order?</h2>
+    <div><p>A shopper may discover two shops in one marketplace, but the sellers may have different pickup points and opening hours. A single order status could tell that shopper to leave home before both shops are ready.</p><p>Our Market pilot separates orders by store. Each vendor can prepare their part independently, and the buyer can check which order is ready.</p><a class="textlink" href="{{ route('work') }}">Explore our products</a></div>
+  </section>
+  <section id="drafts" class="row">
+    <h2>Why start with drafts?</h2>
+    <div><p>A writer needs to check the subject line, links and mobile layout before anyone commits to sending an email. A team with an existing HTML template also needs a way to reuse it.</p><p>That’s why the first version of Send focuses on editing and previewing. Delivery can come later without making the review process depend on a live mailing list.</p><a class="textlink" href="{{ route('work') }}">Explore our products</a></div>
+  </section>
+</div>
+</x-site-layout>

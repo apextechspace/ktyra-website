@@ -1,37 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080c15">
-<link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-<meta name="description" content="{{ $description ?? 'KTYRA Technologies builds software, AI integrations and secure digital experiences.' }}">
-<title>{{ $title ?? 'KTYRA Technologies' }} — KTYRA Technologies</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/ktyra.css') }}">
-<link rel="stylesheet" href="{{ asset('css/pages.css') }}">
-<script defer src="{{ asset('js/site.js') }}"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9ff">
+  <title>{{ $title ?? 'Home' }} — KTYRA Technologies</title>
+  <meta name="description" content="{{ $description ?? 'Software, security and practical technology training in Nigeria.' }}">
+  <meta property="og:title" content="{{ $title ?? 'Home' }} — KTYRA Technologies">
+  <meta property="og:description" content="{{ $description ?? 'Software, security and practical technology training in Nigeria.' }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ asset('images/ktyra-launch.jpg') }}">
+  <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+  <link rel="preload" href="{{ asset('brand/inter.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ asset('css/ktyra.css') }}">
+  <script src="{{ asset('js/ktyra.js') }}" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-<a href="{{ route('home') }}" class="wordmark" aria-label="KTYRA Technologies home"><img class="brand-logo" src="{{ asset('brand/ktyra-mark-light.svg') }}" alt="" width="46" height="46" decoding="async"><span>KTYRA <small>TECHNOLOGIES</small></span></a>
-<nav class="nav-desktop" aria-label="Main navigation">
-<a href="{{ route('services') }}" @if(request()->routeIs('services')) aria-current="page" @endif>Services</a>
-<a href="{{ route('solutions') }}" @if(request()->routeIs('solutions')) aria-current="page" @endif>Solutions</a>
-<a href="{{ route('work') }}" @if(request()->routeIs('work')) aria-current="page" @endif>Work</a>
-<a href="{{ route('insights') }}" @if(request()->routeIs('insights')) aria-current="page" @endif>Insights</a>
-<a href="{{ route('academy') }}" @if(request()->routeIs('academy')) aria-current="page" @endif>Academy</a>
-<a href="{{ route('about') }}" @if(request()->routeIs('about')) aria-current="page" @endif>About</a>
-<a href="{{ route('contact') }}" class="nav-cta">Let's talk ↗</a>
-</nav>
-<button class="menu-button" aria-label="Toggle navigation" aria-controls="mobile-nav" aria-expanded="false" type="button">☰</button>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="{{ route('home') }}" aria-label="KTYRA home"><img src="{{ asset('brand/ktyra-blue.svg') }}" width="41" height="36" alt="">KTYRA</a>
+    <nav id="menu" aria-label="Main">
+      <a href="{{ route('services') }}" @if(request()->routeIs('services'))aria-current="page"@endif>Services</a>
+      <a href="{{ route('work') }}" @if(request()->routeIs('work'))aria-current="page"@endif>Work</a>
+      <a href="{{ route('solutions') }}" @if(request()->routeIs('solutions'))aria-current="page"@endif>Solutions</a>
+      <a href="{{ route('academy') }}" @if(request()->routeIs('academy'))aria-current="page"@endif>Academy</a>
+      <a href="{{ route('about') }}" @if(request()->routeIs('about'))aria-current="page"@endif>About</a>
+    </nav>
+    <a class="pill dark" href="{{ route('contact') }}">Let’s talk</a>
+    <button class="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
 </header>
-<nav id="mobile-nav" class="nav-mobile" aria-label="Mobile navigation" hidden>
-<a href="{{ route('services') }}">Services</a><a href="{{ route('solutions') }}">Solutions</a><a href="{{ route('work') }}">Work</a><a href="{{ route('insights') }}">Insights</a><a href="{{ route('academy') }}">Academy</a><a href="{{ route('about') }}">About</a><a href="{{ route('contact') }}">Let's talk</a>
-</nav>
 <main id="main">{{ $slot }}</main>
-<footer><div class="footer-brand"><img class="footer-logo" src="{{ asset('brand/ktyra-mark-light.svg') }}" alt="" width="49" height="49" decoding="async"><div><strong>KTYRA TECHNOLOGIES</strong><small>INNOVATE • BUILD • SECURE</small></div></div><nav aria-label="Footer"><a href="{{ route('services') }}">Services</a><a href="{{ route('solutions') }}">Solutions</a><a href="{{ route('work') }}">Work</a><a href="{{ route('academy') }}">Academy</a><a href="{{ route('contact') }}">Contact</a></nav><span>© {{ date('Y') }} KTYRA Technologies</span></footer>
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div><h2>Let’s build<br>something.</h2><a href="{{ route('contact') }}" class="pill white">Start a project</a></div>
+      <div><h3>Explore</h3><a href="{{ route('services') }}" @if(request()->routeIs('services'))aria-current="page"@endif>Services</a><a href="{{ route('work') }}" @if(request()->routeIs('work'))aria-current="page"@endif>Our work</a><a href="{{ route('solutions') }}" @if(request()->routeIs('solutions'))aria-current="page"@endif>Solutions</a><a href="{{ route('academy') }}" @if(request()->routeIs('academy'))aria-current="page"@endif>Academy</a></div>
+      <div><h3>Company</h3><a href="{{ route('about') }}" @if(request()->routeIs('about'))aria-current="page"@endif>About KTYRA</a><a href="{{ route('insights') }}" @if(request()->routeIs('insights'))aria-current="page"@endif>Field notes</a><a href="{{ route('contact') }}" @if(request()->routeIs('contact'))aria-current="page"@endif>Contact</a></div>
+    </div>
+    <div class="signature" aria-hidden="true">KTYRA</div>
+    <div class="credits"><span>© {{ date('Y') }} KTYRA Technologies Ltd</span><span>Nigeria &nbsp; <time id="clock"></time> WAT</span></div>
+  </div>
+</footer>
 </body>
 </html>

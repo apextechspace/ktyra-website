@@ -1,4 +1,24 @@
-<x-site-layout title="Contact" description="Start a conversation with KTYRA Technologies about software, cybersecurity or AI automation projects.">
-<div class="inner-page"><section class="inner-hero"><p class="eyebrow">CONTACT / START SOMETHING</p><h1>Let's build<br><em>your next thing.</em></h1><p>Tell us about the challenge you're solving and the people you're building for. We believe great work begins with a clear conversation.</p></section>
-<section class="wide-section split-section"><div><p class="section-label">WORK WITH US</p><h2>Ideas welcome.<br><span>Details matter.</span></h2><p>We're preparing our secure online inquiry workflow. To protect your information, the contact form will only be enabled after the company inbox and notification pipeline are configured.</p><p>Until then, please don't send sensitive credentials or personal information through unverified channels.</p></div><div class="contact-card"><span class="label">INQUIRY CHANNEL</span><h3>Project inquiries</h3><p>Contact form and verified business email are being configured.</p><p class="pending">Status: Not yet accepting submissions on this website.</p></div></section></div>
+<x-site-layout title="Contact" description="Call KTYRA or prepare a brief for a software, security or training project.">
+<section class="wrap section split contact">
+  <div>
+    <p class="label">Contact KTYRA</p>
+    <h1>Let’s talk<em>.</em></h1>
+    <p>Tell us what you’re working on, who it’s for and where you need help.</p>
+    @if(config('ktyra.phone'))
+    <a class="pill primary" href="tel:+{{ config('ktyra.phone') }}">Call +{{ config('ktyra.phone') }}</a>
+    @endif
+  </div>
+  <form id="brief">
+    <h2>Prepare a project brief</h2>
+    <p>Make a note for your call. Your answers stay on this device.</p>
+    <label for="topic">What do you need?</label>
+    <select id="topic"><option value="software">Website, app or custom software</option><option value="ai">AI and automation</option><option value="security">Cybersecurity</option><option value="training">Training or workshop</option><option value="other">Something else</option></select>
+    <label for="goal">What should change?</label>
+    <textarea id="goal" rows="4" maxlength="1500" placeholder="We need a better way to track orders across two shops." required></textarea>
+    <label for="date">Ideal timing (optional)</label>
+    <input type="text" id="date" placeholder="For example, within three months" maxlength="120">
+    <button class="pill dark" type="submit">Create brief</button>
+    <div id="result" hidden><label for="draft">Your project brief</label><textarea readonly rows="8" id="draft"></textarea><button type="button" class="textlink" id="copy">Copy brief</button><a id="save" class="textlink" download="KTYRA-project.txt">Download</a><p role="status"></p></div>
+  </form>
+</section>
 </x-site-layout>

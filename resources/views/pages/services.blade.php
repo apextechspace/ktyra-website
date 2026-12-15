@@ -1,7 +1,20 @@
-<x-site-layout title="Services" description="Explore KTYRA's software engineering, cybersecurity and AI automation services.">
-<div class="inner-page">
-<section class="inner-hero"><p class="eyebrow">WHAT WE DO / ENGINEERING EXCELLENCE</p><h1>Built for<br><em>ambition.</em></h1><p>From your first idea to a reliable production platform, we combine clear strategy with disciplined engineering and thoughtful design.</p></section>
-<section class="wide-section split-section"><div><p class="section-label">01 / DIGITAL PRODUCT ENGINEERING</p><h2>Software that<br><span>moves business.</span></h2><p>We design and build digital products that connect people, workflows and opportunities — with attention to quality, usability and maintainability.</p></div><figure class="photo-frame"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=82" alt="Laptop on a developer's desk with programming code visible" loading="lazy" width="1100" height="760"><figcaption>Illustrative photography · Unsplash</figcaption></figure></section>
-<section class="wide-section" style="padding-top:10px"><article class="content-block"><p class="section-label">ENGINEERING / 01</p><div><h3>Web platforms & mobile apps</h3><p>Business websites, customer-facing applications, dashboards, and mobile experiences designed around meaningful tasks.</p><ul><li>Custom web applications</li><li>Mobile app development</li><li>Backend APIs & integrations</li><li>Booking and operational systems</li></ul></div></article><article class="content-block"><p class="section-label">SECURITY / 02</p><div><h3>Security-minded systems</h3><p>We prioritize access control, thoughtful data handling, and sound application architecture. Project-specific security services are scoped to the engagement.</p><ul><li>Secure application patterns</li><li>Authentication & authorization</li><li>Infrastructure guidance</li><li>Technical review & hardening</li></ul></div></article><article class="content-block"><p class="section-label">INTELLIGENCE / 03</p><div><h3>Practical AI & automation</h3><p>Move repetitive tasks into reliable workflows with AI integrations, approval systems and well-designed business rules.</p><ul><li>AI-assisted business workflows</li><li>Process automation</li><li>API-driven integrations</li><li>Human-in-the-loop approvals</li></ul></div></article></section>
-<section class="inner-cta"><p class="section-label">YOUR NEXT MOVE</p><h2>Complex problem?<br><span>Let's make it simple.</span></h2><p>We start by understanding the outcome you need, then propose an appropriate solution and scope.</p><a class="button primary" href="{{ route('contact') }}">Discuss a project ↗</a></section>
-</div></x-site-layout>
+<x-site-layout title="Services" description="Explore software engineering, AI automation, cybersecurity and training services from KTYRA Technologies.">
+<div class="wash"><div class="wrap lead"><p class="label">Services</p><h1>What we do<em>.</em></h1><p>We help teams replace manual processes, launch new software and take better care of the systems they already use.</p></div></div><div class="wrap rows">
+  <section id="software" class="row">
+    <h2>Software engineering</h2>
+    <div><p>We build websites, mobile apps and business software around a task your customers or team need to complete.</p><p>A project can start with a clickable prototype and grow into an application with payments, admin tools and API integrations.</p><a class="textlink" href="{{ route('contact') }}?topic=software">Start a project</a></div>
+  </section>
+  <section id="ai" class="row">
+    <h2>AI & automation</h2>
+    <div><p>We connect the tools you already use. An incoming enquiry can become a task, a suggested reply and a reminder for the person responsible.</p><p>We identify which steps can run automatically and where a person needs to approve the result.</p><a class="textlink" href="{{ route('contact') }}?topic=ai">Start a project</a></div>
+  </section>
+  <section id="security" class="row">
+    <h2>Cybersecurity</h2>
+    <div><p>We review account permissions, backups and application settings with your team. You get a list of issues ranked by impact and a plan for fixing them.</p><p>We can help implement the changes and run a follow-up check.</p><a class="textlink" href="{{ route('contact') }}?topic=security">Start a project</a></div>
+  </section>
+  <section id="training" class="row">
+    <h2>Team training</h2>
+    <div><p>We build hands-on sessions around a skill your team needs at work, from everyday digital tools to responsible AI use.</p><a class="textlink" href="{{ route('academy') }}">Explore KTYRA Academy</a></div>
+  </section>
+</div>
+</x-site-layout>

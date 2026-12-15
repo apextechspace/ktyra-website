@@ -1,6 +1,11 @@
-<x-site-layout title="Academy" description="KTYRA Academy focuses on learning, building and growing through practical technology skills.">
-<div class="inner-page"><section class="inner-hero"><p class="eyebrow">KTYRA ACADEMY / LEARN • BUILD • GROW</p><h1>Skills for<br><em>what's next.</em></h1><p>Technology becomes powerful when more people know how to use and create it. KTYRA Academy is our direction for practical, project-led learning.</p></section>
-<section class="wide-section split-section"><div><p class="section-label">OUR APPROACH TO LEARNING</p><h2>Learn it.<br><span>Build with it.</span></h2><p>We want learners to move beyond theory — gaining confidence through guided practice, experimentation, and tangible work.</p><p>Programs, dates, and registration are not yet announced. This page introduces the Academy vision, not an active enrollment offer.</p></div><figure class="photo-frame"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=82" alt="Hands working together on a laptop" loading="lazy" width="1100" height="760"><figcaption>Illustrative photography · Unsplash</figcaption></figure></section>
-<section class="wide-section" style="background:#0c1523"><p class="section-label">THE LEARNING PATH</p><div class="story-grid"><article class="story-tile"><span class="index">01 / LEARN</span><h3>Discover the foundations.</h3><p>Develop confidence with concepts and essential tools.</p></article><article class="story-tile"><span class="index">02 / BUILD</span><h3>Apply what you know.</h3><p>Turn learning into practical outcomes and real projects.</p></article><article class="story-tile"><span class="index">03 / GROW</span><h3>Keep moving forward.</h3><p>Deepen your skills through deliberate practice and curiosity.</p></article></div></section>
-<section class="inner-cta"><p class="section-label">ACADEMY STATUS</p><h2>The next chapter<br><span>is being prepared.</span></h2><p>Enrollment isn't open yet. Updates will be shared here when the first offerings are ready.</p></section>
-</div></x-site-layout>
+<x-site-layout title="KTYRA Academy" description="Practical digital skills, web development and AI workshops for teams and learners in Nigeria.">
+<div class="wash"><div class="wrap lead"><p class="label">KTYRA Academy</p><h1>Learn by making<em>.</em></h1><p>We design practical workshops for schools and teams. Each session ends with something participants can use or show.</p></div></div>
+<section class="wrap section split">
+  <div class="sculpture"><img src="{{ asset('images/loop.webp') }}" width="1150" height="1150" alt=""></div>
+  <div><h2>Workshop topics<span>.</span></h2><details open><summary>Digital skills</summary><p>Organise files, clean up a spreadsheet and turn it into a short report you can share with colleagues.</p></details>
+<details ><summary>Generative AI</summary><p>Work from a sample brief, test prompts, check the output against the source and prepare a presentation.</p></details>
+<details ><summary>Web development</summary><p>Build a responsive page, test it on a phone and practise publishing changes with Git.</p></details>
+    <a class="textlink" href="{{ route('contact') }}?topic=training">Plan a team workshop</a>
+  </div>
+</section>
+</x-site-layout>
