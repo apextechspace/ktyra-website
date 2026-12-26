@@ -11,7 +11,7 @@ for (const [path, html] of pages) {
   assert.equal(html.match(/<h1>/g)?.length, 1, path);
   assert.ok(!/\{\{|@if\(|@endif|<x-/.test(html), path);
   for (const [, ref] of html.matchAll(/(?:href|src|data-src)="([^"]+)"/g)) {
-    if (ref.startsWith('tel:')) continue;
+    if (ref.startsWith('mailto:') || ref.startsWith('tel:')) continue;
     const { pathname, hash, origin } = new URL(ref, 'https://example.org' + path);
     assert.equal(origin, 'https://example.org', ref);
     if (pathname.endsWith('/')) {
@@ -26,4 +26,3 @@ const contact = pages.get('/contact/');
 assert.equal(contact.includes('tel:'), Boolean(phone));
 if (phone) assert.ok(contact.includes('href="tel:+' + phone + '"'));
 console.log('Checked', pages.size, 'pages and', checked, 'internal references.');
-

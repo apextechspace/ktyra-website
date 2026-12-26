@@ -1,6 +1,18 @@
-<x-site-layout title="Our work" description="Explore two products in development at KTYRA, a marketplace for vendors and an email campaign builder.">
-<div class="wash"><div class="wrap lead"><p class="label">Our work</p><h1>Built at KTYRA<em>.</em></h1><p>Two products in development. Each starts with a problem we’ve seen small businesses face.</p></div></div>
-<div class="wrap studies">
+<x-site-layout title="Our work" description="Explore KTYRA products and our founder’s work in advertising, education and hospitality.">
+<div class="wash"><div class="wrap lead"><p class="label">Our work</p><h1>Selected work<em>.</em></h1><p>Explore KTYRA products and projects our founder, Muhammed Mukhtar Shittu, has worked on independently.</p></div></div>
+<div class="wrap studies"><section class="split section case" id="advia"><div class="visual advia"><img width="1600" height="900" src="{{ asset('images/advia.webp') }}" loading="lazy" alt="AdVia PowerAD digital billboard marketplace preview"></div>
+ <div><p class="label">Outdoor advertising</p><h2>AdVia PowerAD</h2><small>Founder project · Redesign in progress</small><h3>How do you book a billboard in another city?</h3><p>The redesign brings locations, prices and availability into one search. Advertisers can compare placements on a map before they request a booking.</p>
+ <a class="textlink" href="{{ route('contact') }}">Discuss a similar project</a></div></section>
+<section class="split section case" id="eduos"><div class="visual eduos"><div class="school" aria-hidden="true"><b>EduOS</b><small>CLASS REGISTER</small><strong>Attendance</strong><div class="bars"><i style="height:60%"></i><i style="height:80%"></i><i style="height:72%"></i><i style="height:88%"></i><i style="height:92%"></i><i style="height:56%"></i><i style="height:83%"></i><i style="height:94%"></i><i style="height:80%"></i><i style="height:95%"></i><i style="height:87%"></i><i style="height:99%"></i></div><div class="days">MON　 TUE　 WED　 THU　 FRI</div></div></div>
+ <div><p class="label">School management</p><h2>KTYRA EduOS</h2><small>KTYRA product · In development</small><h3>One register, from roll call to report card.</h3><p>A teacher marks attendance once. The same record feeds the term report, with a layout the school can customise. Teachers review remarks before families see them.</p>
+ <a class="textlink" href="{{ route('contact') }}">Discuss a similar project</a></div></section>
+<section class="split section case" id="rusukh"><div class="visual rusukh"><div class="book" aria-hidden="true"><b lang="ar" dir="rtl">رُسُوخ</b><small>R U S U K H</small></div></div>
+ <div><p class="label">Arabic learning</p><h2>Rusukh</h2><small>Founder project · Early access</small><h3>A study circle that travels with you.</h3><p>Students read short Arabic texts, practise recall and track progress across books. A teacher can invite learners into a study circle with a single code.</p>
+ <a class="textlink" href="{{ route('contact') }}">Discuss a similar project</a></div></section>
+<section class="split section case" id="hospitality"><div class="visual hospitality"><img loading="lazy" width="1200" height="800" src="{{ asset('images/hospitality-reception.webp') }}" alt="Illustration of a guest at a reception desk"></div>
+ <div><p class="label">Hospitality</p><h2>Insignia Courts</h2><small>Founder project · Web development</small><h3>From a guest’s first search to check-in.</h3><p>The booking flow lets guests choose dates and pay a deposit. Reception staff can reconcile online bookings with payments taken at the desk.</p>
+ <a class="textlink" href="{{ route('contact') }}">Discuss a similar project</a></div></section>
+
   <section id="market" class="split section"><div class="cover market" aria-hidden="true">
     <div class="store"><b>Market<span>.</span></b><small>THE DAILY EDIT</small>
       <div><img loading="lazy" src="{{ asset('images/market-0.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-1.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-2.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-3.webp') }}" alt=""></div>

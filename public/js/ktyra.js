@@ -99,6 +99,7 @@ if (form) {
     }
     draft.value = ['KTYRA project brief',topic.selectedOptions[0].textContent,'',goal.value.trim(),'',
       'Ideal timing: ' + ($('#date').value.trim() || 'Flexible')].join('\n');
+    $('#emailBrief').href = 'mailto:hello@ktyra.com?subject=Project%20brief&body=' + encodeURIComponent(draft.value);
     $('#save').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(draft.value);
     $('#result p').textContent = '';
     result.hidden = false;
@@ -114,4 +115,40 @@ if (form) {
       $('#result p').textContent = 'Select Copy on your device or download the brief.';
     }
   });
+}
+
+// Native scroll snapping keeps dragging and touch independent of JavaScript.
+const reel = $('.reel');
+if (reel) {
+  const frames = [...reel.children];
+  const controls = document.querySelectorAll('.steer button');
+  let current = -1;
+  function syncReel() {
+    const stride = frames[1].offsetLeft - frames[0].offsetLeft;
+    const next = Math.max(0, Math.min(frames.length - 1, Math.round(reel.scrollLeft / stride)));
+    if (next === current) return;
+    current = next;
+    frames.forEach((frame, index) => frame.classList.toggle('active', index === current));
+    $('.steer output').textContent = [current + 1, frames.length].map(n => String(n).padStart(2, '0')).join(' / ');
+    $('.rail i').style.transform = 'translateX(' + current * 100 + '%)';
+    if (motion.matches) {
+      frames[current].querySelectorAll('.bars i').forEach((bar, i) =>
+        bar.animate([{transform:'scaleY(.05)'},{transform:'none'}],
+          {duration:600,delay:i*35,fill:'backwards',easing:'ease-out'}));
+    }
+  }
+  function go(index) {
+    const target = frames[(index + frames.length) % frames.length];
+    reel.scrollTo({left:target.offsetLeft - frames[0].offsetLeft,behavior:motion.matches?'smooth':'instant'});
+  }
+  controls.forEach((button, i) => button.addEventListener('click', () => go(current + (i ? 1 : -1))));
+  reel.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    go(current + (event.key === 'ArrowRight' ? 1 : -1));
+    reel.focus({preventScroll:true});
+  });
+  reel.addEventListener('scroll', syncReel, {passive:true});
+  window.addEventListener('resize',syncReel);
+  syncReel();
 }

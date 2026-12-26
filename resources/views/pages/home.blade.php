@@ -3,13 +3,13 @@
   <div class="wrap stage">
     <div class="intro">
       <h1><span>Innovate.</span> <span>Build.</span> <span>Secure.</span></h1>
-      <p>KTYRA Technologies builds software, automates everyday work with AI and protects your digital systems.</p>
+      <p>We build software, automate everyday work with AI and protect the systems your business depends on.</p>
       <div class="actions">
         <a class="pill primary" href="{{ route('contact') }}">Start a project</a>
-        <a class="pill outline" href="{{ route('work') }}">Explore our work</a>
+        <a class="pill outline" href="#selected">Explore our work</a>
       </div>
     </div>
-    <div class="exhibit">
+    <div class="exhibit"><div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="object">
         <img width="1560" height="1560" fetchpriority="high" alt="KTYRA’s geometric K in cobalt blue and silver glass" src="{{ asset('images/mark.webp') }}">
       </div>
@@ -27,8 +27,33 @@
     <a href="{{ route('services') }}#security"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 11 4v8q0 9-11 14Q5 24 5 15V7Z"/><path d="m11 16 3 3 7-7"/></svg>Cybersecurity</a>
     <a href="{{ route('academy') }}"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 16 5l14 7-14 7ZM7 15v8q9 6 18 0v-8M29 13v9"/></svg>KTYRA Academy</a></div>
 </nav>
+<section id="selected" aria-label="Selected work" aria-roledescription="carousel">
+ <div class="wrap section">
+ <div class="heading"><div><p class="label">Portfolio</p><h2>Selected work<span>.</span></h2></div>
+ <div class="steer"><output aria-live="polite">01 / 04</output><button aria-label="Previous project">←</button><button aria-label="Next project">→</button></div></div>
+ <div class="reel" tabindex="0" aria-label="Projects, use left and right arrows"><article class="frame" data-index="0">
+ <a href="{{ route('work') }}#advia"><div class="visual advia"><img width="1600" height="900" src="{{ asset('images/advia.webp') }}" loading="lazy" alt="AdVia PowerAD digital billboard marketplace preview"></div>
+ <div class="caption"><div><small>Founder project · Redesign in progress</small><h3>AdVia PowerAD</h3></div><span aria-hidden="true">↗</span></div></a>
+</article>
+<article class="frame" data-index="1">
+ <a href="{{ route('work') }}#eduos"><div class="visual eduos"><div class="school" aria-hidden="true"><b>EduOS</b><small>CLASS REGISTER</small><strong>Attendance</strong><div class="bars"><i style="height:60%"></i><i style="height:80%"></i><i style="height:72%"></i><i style="height:88%"></i><i style="height:92%"></i><i style="height:56%"></i><i style="height:83%"></i><i style="height:94%"></i><i style="height:80%"></i><i style="height:95%"></i><i style="height:87%"></i><i style="height:99%"></i></div><div class="days">MON　 TUE　 WED　 THU　 FRI</div></div></div>
+ <div class="caption"><div><small>KTYRA product · In development</small><h3>KTYRA EduOS</h3></div><span aria-hidden="true">↗</span></div></a>
+</article>
+<article class="frame" data-index="2">
+ <a href="{{ route('work') }}#rusukh"><div class="visual rusukh"><div class="book" aria-hidden="true"><b lang="ar" dir="rtl">رُسُوخ</b><small>R U S U K H</small></div></div>
+ <div class="caption"><div><small>Founder project · Early access</small><h3>Rusukh</h3></div><span aria-hidden="true">↗</span></div></a>
+</article>
+<article class="frame" data-index="3">
+ <a href="{{ route('work') }}#hospitality"><div class="visual hospitality"><img loading="lazy" width="1200" height="800" src="{{ asset('images/hospitality-reception.webp') }}" alt="Illustration of a guest at a reception desk"></div>
+ <div class="caption"><div><small>Founder project · Web development</small><h3>Insignia Courts</h3></div><span aria-hidden="true">↗</span></div></a>
+</article>
+</div>
+ <div class="rail"><i></i></div>
+ <a class="textlink" href="{{ route('work') }}">View all projects</a>
+ </div>
+</section>
 <section class="wrap section">
-  <div class="heading"><div><p class="label">In development</p><h2>Inside KTYRA<span>.</span></h2></div><a class="textlink" href="{{ route('work') }}">Explore the products</a></div>
+  <div class="heading"><div><p class="label">In development</p><h2>Inside KTYRA<span>.</span></h2></div><a class="textlink" href="{{ route('work') }}#market">Explore the products</a></div>
   <div class="pair">
     <a class="project" href="{{ route('work') }}#market"><div class="cover market" aria-hidden="true">
     <div class="store"><b>Market<span>.</span></b><small>THE DAILY EDIT</small>
