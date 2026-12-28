@@ -13,6 +13,11 @@
  <div><p class="label">Hospitality</p><h2>Insignia Courts</h2><small>Founder project · Web development</small><h3>From a guest’s first search to check-in.</h3><p>The booking flow lets guests choose dates and pay a deposit. Reception staff can reconcile online bookings with payments taken at the desk.</p>
  <a class="textlink" href="{{ route('contact') }}">Discuss a similar project</a></div></section>
 
+  <section class="split section case" id="studio"><div class="cover atelier"><div>STUDIO<small>THE ONYX ABAYA</small></div><img loading="lazy" src="{{ asset('images/studio-onyx.webp') }}" width="760" height="1013" alt="Black embroidered abaya from KTYRA Studio"></div>
+  <div><p class="label">Digital showroom</p><h2>KTYRA Studio</h2><small>KTYRA design concept · Modest fashion</small>
+  <h3>How do you show the details of a garment online?</h3>
+  <p>Start with the cut, then let the shopper explore a finish. The Studio prototype pairs a thobe configurator with an editorial collection of abayas and khimars. It demonstrates the shopping experience without taking orders or payments.</p>
+  <a class="textlink" href="{{ route('contact') }}?topic=software">Plan a digital showroom</a></div></section>
   <section id="market" class="split section"><div class="cover market" aria-hidden="true">
     <div class="store"><b>Market<span>.</span></b><small>THE DAILY EDIT</small>
       <div><img loading="lazy" src="{{ asset('images/market-0.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-1.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-2.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-3.webp') }}" alt=""></div>

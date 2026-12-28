@@ -386,3 +386,45 @@ video{display:block;width:100%;max-height:76svh;aspect-ratio:16/9}
  .row:hover h2{color:var(--blue)}
  .row h2{transition:color .35s}
 }
+
+/* Three areas of work, four customer-facing brands */
+.specialties .wrap{grid-template-columns:repeat(3,1fr)}
+.specialties a,.specialties a:first-child,.specialties a:last-child{justify-content:center}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(26px,4vw,60px) 0 36px;border-bottom:1px solid var(--line)}
+.choices a{position:relative;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:clamp(21px,2.1vw,32px);font-weight:600;padding:20px 10px 22px;letter-spacing:-.045em}
+.choices b{font:500 12px Inter;color:#5b677d;padding-top:6px}
+.choices small{grid-column:2;color:#556179;font-size:14px;letter-spacing:0;font-weight:440}
+.choices a:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;transform:scaleX(0);transition:transform .4s;transform-origin:left;background:var(--blue)}
+.choices a:is([aria-selected=true],:hover){color:var(--blue)}
+.choices a[aria-selected=true]:after{transform:scaleX(1)}
+.brandview:not([hidden]){display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(36px,6vw,112px)}
+.story h3{font-size:clamp(34px,3.8vw,64px);line-height:1.04;letter-spacing:-.055em;margin:0 0 22px}
+.story .textlink{margin-top:24px}
+.story .label{font-size:12px}
+.brandview .cover{width:100%;aspect-ratio:1.42}
+.atelier,.campus{container-type:inline-size}
+.atelier{background:radial-gradient(circle at 72% 20%,#fce7cc,#c39b6a 75%,#a07651);color:#311d11}
+.atelier img{position:absolute;height:97%;width:auto;right:-4%;bottom:0;filter:drop-shadow(-1cqw 3cqw 2cqw #3416024d)}
+.atelier>div{position:absolute;top:41%;left:6%;font:6.9cqw Georgia,serif;letter-spacing:.05em}
+.atelier>div small{display:block;font:550 1.7cqw Inter;letter-spacing:.2em;color:inherit;margin-top:1.4cqw}
+.campus{background:radial-gradient(ellipse at 10% 90%,#502be0,#867aff 60%,#b1b8ff)}
+.practice,.demo{position:absolute;border-radius:2cqw;box-shadow:0 3cqw 6cqw #0a0c4c55}
+.practice{background:#131339;color:white;left:9%;top:14%;width:75%;padding:3.5cqw 4cqw 8cqw;transform:rotate(-5deg)}
+.practice div{font:500 2cqw Inter;color:#cac8ff;letter-spacing:0;margin-bottom:5cqw}
+.practice i{display:inline-block;border-radius:100%;width:1.4cqw;height:1.4cqw;background:#af9aff}
+.practice code{font:3.3cqw/1.6 monospace;letter-spacing:-.03em}
+.practice span{color:#6de3f7}
+.demo{font-size:6cqw;font-weight:680;letter-spacing:-.06em;padding:4cqw 7cqw;bottom:14%;right:8%;background:white;transform:rotate(5deg)}
+.demo em{color:#6142e9}
+@media(max-width:1080px){.top nav{gap:1.7vw;margin-right:0}}
+@media(max-width:740px){
+ .specialties .wrap{gap:0;padding:22px 0}
+ .specialties a,.specialties a:first-child,.specialties a:last-child{flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:clamp(11px,3.1vw,14px)}
+ .specialties a+a{border-left:1px solid #ffffff24}
+ .brandview:not([hidden]){grid-template-columns:1fr;gap:26px}
+ .choices a{display:block;padding:17px 0;font-size:clamp(14px,4.1vw,20px);text-align:center}
+ .choices small,.choices b{display:none}
+ .choices{margin:16px 0 22px}
+ .story .label{font-size:10px;letter-spacing:.055em}
+ .story h3{margin-bottom:15px}
+}

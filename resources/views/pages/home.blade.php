@@ -24,12 +24,7 @@
   </div>
   <button class="pause" type="button" hidden aria-label="Pause motion"><span aria-hidden="true">II</span></button>
 </section>
-<nav class="specialties" aria-label="Our expertise">
-  <div class="wrap"><a href="{{ route('services') }}#software"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 10-6 6 6 6m12-12 6 6-6 6M19 5l-6 22"/></svg>Software engineering</a>
-    <a href="{{ route('services') }}#ai"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4c1.8 9 3 10.2 12 12-9 1.8-10.2 3-12 12C12.2 19 11 17.8 2 16 11 14.2 12.2 13 14 4Zm11-2v8m-4-4h8"/></svg>AI & automation</a>
-    <a href="{{ route('services') }}#security"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 11 4v8q0 9-11 14Q5 24 5 15V7Z"/><path d="m11 16 3 3 7-7"/></svg>Cybersecurity</a>
-    <a href="{{ route('academy') }}"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 16 5l14 7-14 7ZM7 15v8q9 6 18 0v-8M29 13v9"/></svg>KTYRA Academy</a></div>
-</nav>
+<nav class="specialties" aria-label="Our three areas of work"><div class="wrap"><a href="{{ route('services') }}#software"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 10-6 6 6 6m12-12 6 6-6 6M19 5l-6 22"/></svg>Technology</a><a href="{{ route('services') }}#ai"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 11 4v8q0 9-11 14Q5 24 5 15V7Z"/><path d="m11 16 3 3 7-7"/></svg>Security &amp; AI</a><a href="{{ route('academy') }}"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 16 5l14 7-14 7ZM7 15v8q9 6 18 0v-8M29 13v9"/></svg>Education</a></div></nav>
 <section id="selected" aria-label="Selected work" aria-roledescription="carousel">
  <div class="wrap section">
  <div class="heading"><div><p class="label">Portfolio</p><h2>Selected work<span>.</span></h2></div>
@@ -58,17 +53,25 @@
  <video controls muted playsinline preload="none" poster="{{ asset('images/advia.webp') }}" src="{{ asset('images/advia-film.mp4') }}" aria-label="Silent walkthrough of billboard search, placement comparison and booking management"></video></dialog>
  </div>
 </section>
-<section class="wrap section">
-  <div class="heading"><div><p class="label">Products in development</p><h2>Inside KTYRA<span>.</span></h2></div><a class="textlink" href="{{ route('work') }}#market">Explore the products</a></div>
-  <div class="pair">
-    <a class="project" href="{{ route('work') }}#market"><div class="cover market" aria-hidden="true">
-    <div class="store"><b>Market<span>.</span></b><small>THE DAILY EDIT</small>
-      <div><img loading="lazy" src="{{ asset('images/market-0.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-1.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-2.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-3.webp') }}" alt=""></div>
-    </div>
-  </div>
-      <h3>KTYRA Market</h3><p>A storefront you can share and a marketplace where people can find you.</p>
-    </a>
-    <a class="project" href="{{ route('work') }}#send"><div class="cover send" aria-hidden="true">
+<section id="brands" class="wrap section" aria-labelledby="family-heading">
+  <p class="label">Our brands</p><h2 id="family-heading">Inside KTYRA<span>.</span></h2>
+  <div class="brandpicker"><div class="choices" aria-label="Choose a KTYRA brand"><a href="#brand-academy" id="pick-academy"><b>01</b>Academy<small>Education</small></a>
+<a href="#brand-studio" id="pick-studio"><b>02</b>Studio<small>Design</small></a>
+<a href="#brand-send" id="pick-send"><b>03</b>Send<small>Email</small></a>
+<a href="#brand-market" id="pick-market"><b>04</b>Market<small>Commerce</small></a>
+</div>
+<article id="brand-academy" class="brandview">
+    <div class="cover campus" aria-hidden="true"><div class="practice"><div><i></i><i></i><i></i> &nbsp; Academy / Web development</div><code><span>&lt;main&gt;</span><br> &nbsp;&lt;h1&gt;Hello, world!&lt;/h1&gt;<br><span>&lt;/main&gt;</span></code></div><div class="demo">Hello, <em>world!</em></div></div>
+    <div class="story"><p class="label">KTYRA Academy · Practical training</p><h3>Learn by building.</h3><p>Create a CV in Word, organise data in Excel or publish a first website. We also run workshops on using AI and checking its output.</p>
+    <a class="textlink" href="{{ route('academy') }}">Explore the Academy →</a></div>
+  </article>
+<article id="brand-studio" class="brandview">
+    <div class="cover atelier"><div>STUDIO<small>THE ONYX ABAYA</small></div><img loading="lazy" src="{{ asset('images/studio-onyx.webp') }}" width="760" height="1013" alt="Black embroidered abaya from KTYRA Studio"></div>
+    <div class="story"><p class="label">KTYRA Studio · Showroom concept</p><h3>A closer look at modest fashion.</h3><p>Our digital showroom explores how shoppers can compare fabrics, colours and cuts across thobes, abayas and khimars. The collection is a design demonstration.</p>
+    <a class="textlink" href="{{ route('work') }}#studio">See the design brief →</a></div>
+  </article>
+<article id="brand-send" class="brandview">
+    <div class="cover send" aria-hidden="true">
     <svg viewBox="0 0 500 360" fill="none">
       <defs>
         <linearGradient id="ice" x2=".65" y2=".95"><stop stop-color="#fff"/><stop offset="1" stop-color="#b4d5ff"/></linearGradient>
@@ -81,10 +84,19 @@
       <path d="m50 147 392-96-117 249" stroke="white" stroke-width="2"/>
     </svg>
   </div>
-      <h3>KTYRA Send</h3><p>An email builder for teams that design and review campaigns together.</p>
-    </a>
+    <div class="story"><p class="label">KTYRA Send · Prototype</p><h3>Review a campaign together.</h3><p>Write an email, import a template and check how it looks on a phone before handing it to a colleague for review. Public sending is still in development.</p>
+    <a class="textlink" href="{{ route('work') }}#send">Explore KTYRA Send →</a></div>
+  </article>
+<article id="brand-market" class="brandview">
+    <div class="cover market" aria-hidden="true">
+    <div class="store"><b>Market<span>.</span></b><small>THE DAILY EDIT</small>
+      <div><img loading="lazy" src="{{ asset('images/market-0.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-1.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-2.webp') }}" alt=""><img loading="lazy" src="{{ asset('images/market-3.webp') }}" alt=""></div>
+    </div>
   </div>
-</section>
+    <div class="story"><p class="label">KTYRA Market · Pilot in development</p><h3>Give a shop its own link.</h3><p>A seller can share a dedicated storefront with regular customers and list products in a shared marketplace. The first pilot focuses on pickup orders.</p>
+    <a class="textlink" href="{{ route('work') }}#market">Explore KTYRA Market →</a></div>
+  </article>
+</div></section>
 <section class="wash">
   <div class="wrap section split">
     <div class="sculpture"><img loading="lazy" width="1150" height="1150" src="{{ asset('images/loop.webp') }}" alt=""></div>

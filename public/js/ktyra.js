@@ -244,3 +244,41 @@ if(film){
   film.querySelector('button').onclick=()=>film.close();
   film.addEventListener('close',()=>video.pause());
 }
+
+// Keep ordinary fragment links and readable sections when JS is unavailable.
+const picker = $('.choices');
+if (picker) {
+  const tabs = [...picker.querySelectorAll('a')];
+  const panels = tabs.map(link => document.getElementById(link.hash.slice(1)));
+  picker.setAttribute('role','tablist');
+  function activateBrand(index, animate=true) {
+    tabs.forEach((tab,i)=>{
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+    });
+    if(animate && motion.matches){
+      const panel = panels[index];
+      panel.querySelector('.story').animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
+      panel.querySelector('.cover').animate([{clipPath:'inset(0 100% 0 0 round 20px)'},{clipPath:'inset(0 0 0 0 round 20px)'}],{duration:530,easing:'cubic-bezier(.22,1,.36,1)'});
+    }
+  }
+  tabs.forEach((tab,i)=>{
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls',panels[i].id);
+    panels[i].setAttribute('role','tabpanel');
+    panels[i].setAttribute('aria-labelledby',tab.id);
+    tab.addEventListener('click',e=>{e.preventDefault();activateBrand(i)});
+    tab.addEventListener('keydown',e=>{
+      const target = {ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1,' ':i}[e.key];
+      if(!Number.isInteger(target))return;
+      e.preventDefault();activateBrand(target);tabs[target].focus();
+    });
+  });
+  activateBrand(Math.max(0,tabs.findIndex(t=>t.hash===location.hash)),false);
+  window.addEventListener('hashchange',()=>{
+    const index=tabs.findIndex(t=>t.hash===location.hash);
+    if(index>=0){activateBrand(index);picker.scrollIntoView();}
+  });
+}
