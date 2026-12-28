@@ -17,7 +17,7 @@ const pages = {
 const route = (name) => name === 'home' ? '/' : '/' + (pages[name] ?? name) + '/';
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
-const phone = (process.env.KTYRA_PHONE || '').replace(/[^0-9]/g, '');
+const phone = (process.env.KTYRA_PHONE ?? '2349077797626').replace(/[^0-9]/g, '');
 if (phone && !/^[1-9][0-9]{6,14}$/.test(phone)) throw new Error('Expected an international number for KTYRA_PHONE');
 
 function replaceSharedBlade(html) {

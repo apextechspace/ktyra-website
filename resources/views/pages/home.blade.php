@@ -1,15 +1,17 @@
 <x-site-layout title="Software, AI and cybersecurity" description="KTYRA Technologies is a Nigerian technology company building web and mobile applications, automating workflows and teaching digital skills.">
 <section class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap stage">
     <div class="intro">
-      <h1><span>Innovate.</span> <span>Build.</span> <span>Secure.</span></h1>
-      <p>We build software, automate everyday work with AI and protect the systems your business depends on.</p>
+      <div class="kicker">Innovate <i></i> Build <i></i> Secure</div>
+      <h1><span>Engineering</span> <span>what comes</span> <span>next.</span></h1>
+      <p>We build web and mobile products, secure business systems and teach teams to put AI to work.</p>
       <div class="actions">
-        <a class="pill primary" href="{{ route('contact') }}">Start a project</a>
-        <a class="pill outline" href="#selected">Explore our work</a>
+        <a class="pill primary" href="{{ route('contact') }}">Start a project <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></span></a>
+        <a class="pill outline" href="#selected">Our work <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <div class="exhibit"><div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="exhibit">
       <div class="object">
         <img width="1560" height="1560" fetchpriority="high" alt="KTYRA’s geometric K in cobalt blue and silver glass" src="{{ asset('images/mark.webp') }}">
       </div>
@@ -20,6 +22,7 @@
       </div>
     </div>
   </div>
+  <button class="pause" type="button" hidden aria-label="Pause motion"><span aria-hidden="true">II</span></button>
 </section>
 <nav class="specialties" aria-label="Our expertise">
   <div class="wrap"><a href="{{ route('services') }}#software"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 10-6 6 6 6m12-12 6 6-6 6M19 5l-6 22"/></svg>Software engineering</a>
@@ -33,27 +36,30 @@
  <div class="steer"><output aria-live="polite">01 / 04</output><button aria-label="Previous project">←</button><button aria-label="Next project">→</button></div></div>
  <div class="reel" tabindex="0" aria-label="Projects, use left and right arrows"><article class="frame" data-index="0">
  <a href="{{ route('work') }}#advia"><div class="visual advia"><img width="1600" height="900" src="{{ asset('images/advia.webp') }}" loading="lazy" alt="AdVia PowerAD digital billboard marketplace preview"></div>
- <div class="caption"><div><small>Founder project · Redesign in progress</small><h3>AdVia PowerAD</h3></div><span aria-hidden="true">↗</span></div></a>
+ <div class="caption"><div><small>Founder project · Redesign in progress</small><h3>AdVia PowerAD</h3></div><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></span></div></a>
 </article>
 <article class="frame" data-index="1">
  <a href="{{ route('work') }}#eduos"><div class="visual eduos"><div class="school" aria-hidden="true"><b>EduOS</b><small>CLASS REGISTER</small><strong>Attendance</strong><div class="bars"><i style="height:60%"></i><i style="height:80%"></i><i style="height:72%"></i><i style="height:88%"></i><i style="height:92%"></i><i style="height:56%"></i><i style="height:83%"></i><i style="height:94%"></i><i style="height:80%"></i><i style="height:95%"></i><i style="height:87%"></i><i style="height:99%"></i></div><div class="days">MON　 TUE　 WED　 THU　 FRI</div></div></div>
- <div class="caption"><div><small>KTYRA product · In development</small><h3>KTYRA EduOS</h3></div><span aria-hidden="true">↗</span></div></a>
+ <div class="caption"><div><small>KTYRA product · In development</small><h3>KTYRA EduOS</h3></div><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></span></div></a>
 </article>
 <article class="frame" data-index="2">
  <a href="{{ route('work') }}#rusukh"><div class="visual rusukh"><div class="book" aria-hidden="true"><b lang="ar" dir="rtl">رُسُوخ</b><small>R U S U K H</small></div></div>
- <div class="caption"><div><small>Founder project · Early access</small><h3>Rusukh</h3></div><span aria-hidden="true">↗</span></div></a>
+ <div class="caption"><div><small>Founder project · Early access</small><h3>Rusukh</h3></div><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></span></div></a>
 </article>
 <article class="frame" data-index="3">
  <a href="{{ route('work') }}#hospitality"><div class="visual hospitality"><img loading="lazy" width="1200" height="800" src="{{ asset('images/hospitality-reception.webp') }}" alt="Illustration of a guest at a reception desk"></div>
- <div class="caption"><div><small>Founder project · Web development</small><h3>Insignia Courts</h3></div><span aria-hidden="true">↗</span></div></a>
+ <div class="caption"><div><small>Founder project · Web development</small><h3>Insignia Courts</h3></div><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></span></div></a>
 </article>
 </div>
  <div class="rail"><i></i></div>
- <a class="textlink" href="{{ route('work') }}">View all projects</a>
+ <div class="under"><button id="play" class="pill white"><span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1v14L15 8Z"/></svg></span> Watch AdVia in action</button>
+ <a class="textlink" href="{{ route('work') }}">View all projects <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></a></div>
+ <dialog aria-labelledby="filmTitle"><div class="movieHead"><strong id="filmTitle">AdVia PowerAD  /  Product preview</strong><button aria-label="Close video">×</button></div>
+ <video controls muted playsinline preload="none" poster="{{ asset('images/advia.webp') }}" src="{{ asset('images/advia-film.mp4') }}" aria-label="Silent walkthrough of billboard search, placement comparison and booking management"></video></dialog>
  </div>
 </section>
 <section class="wrap section">
-  <div class="heading"><div><p class="label">In development</p><h2>Inside KTYRA<span>.</span></h2></div><a class="textlink" href="{{ route('work') }}#market">Explore the products</a></div>
+  <div class="heading"><div><p class="label">Products in development</p><h2>Inside KTYRA<span>.</span></h2></div><a class="textlink" href="{{ route('work') }}#market">Explore the products</a></div>
   <div class="pair">
     <a class="project" href="{{ route('work') }}#market"><div class="cover market" aria-hidden="true">
     <div class="store"><b>Market<span>.</span></b><small>THE DAILY EDIT</small>

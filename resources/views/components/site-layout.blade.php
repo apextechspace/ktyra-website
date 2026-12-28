@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9ff">
+  <meta name="theme-color" content="#050914">
   <title>{{ $title ?? 'Home' }} — KTYRA Technologies</title>
   <meta name="description" content="{{ $description ?? 'Software, security and practical technology training in Nigeria.' }}">
   <meta property="og:title" content="{{ $title ?? 'Home' }} — KTYRA Technologies">
@@ -19,7 +19,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap top">
-    <a class="brand" href="{{ route('home') }}" aria-label="KTYRA home"><img src="{{ asset('brand/ktyra-blue.svg') }}" width="41" height="36" alt="">KTYRA</a>
+    <a class="brand" href="{{ route('home') }}" aria-label="KTYRA home"><img src="{{ asset('brand/ktyra-mark-light.svg') }}" width="41" height="36" alt=""><span>KTYRA<small>Technologies</small></span></a>
     <nav id="menu" aria-label="Main">
       <a href="{{ route('services') }}" @if(request()->routeIs('services'))aria-current="page"@endif>Services</a>
       <a href="{{ route('work') }}" @if(request()->routeIs('work'))aria-current="page"@endif>Work</a>
@@ -27,7 +27,7 @@
       <a href="{{ route('academy') }}" @if(request()->routeIs('academy'))aria-current="page"@endif>Academy</a>
       <a href="{{ route('about') }}" @if(request()->routeIs('about'))aria-current="page"@endif>About</a>
     </nav>
-    <a class="pill dark" href="{{ route('contact') }}">Let’s talk</a>
+    <a class="pill dark" href="{{ route('contact') }}">Let’s talk <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></span></a>
     <button class="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -39,7 +39,7 @@
       <div><h3>Explore</h3><a href="{{ route('services') }}" @if(request()->routeIs('services'))aria-current="page"@endif>Services</a><a href="{{ route('work') }}" @if(request()->routeIs('work'))aria-current="page"@endif>Our work</a><a href="{{ route('solutions') }}" @if(request()->routeIs('solutions'))aria-current="page"@endif>Solutions</a><a href="{{ route('academy') }}" @if(request()->routeIs('academy'))aria-current="page"@endif>Academy</a></div>
       <div><h3>Company</h3><a href="{{ route('about') }}" @if(request()->routeIs('about'))aria-current="page"@endif>About KTYRA</a><a href="{{ route('insights') }}" @if(request()->routeIs('insights'))aria-current="page"@endif>Field notes</a><a href="{{ route('contact') }}" @if(request()->routeIs('contact'))aria-current="page"@endif>Contact</a></div>
     </div>
-    <div class="signature" aria-hidden="true">KTYRA</div>
+    <a class="mail" href="mailto:hello@ktyra.com">hello@ktyra.com <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></a><div class="signature" aria-hidden="true">KTYRA</div>
     <div class="credits"><span>© {{ date('Y') }} KTYRA Technologies Ltd</span><span>Nigeria &nbsp; <time id="clock"></time> WAT</span></div>
   </div>
 </footer>

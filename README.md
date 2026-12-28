@@ -34,7 +34,7 @@ The geometric K has three rendered finishes. The cobalt image loads first. Inter
 
 ## Contact and release
 
-- Configure `KTYRA_PHONE` in the hosting environment with the verified public phone number, using international digits without a leading zero. The public call link is omitted when empty. Keep personal lines out of source control. Changing the number requires a fresh static build or refreshed Laravel configuration.
+- Override the default public company number using `KTYRA_PHONE` in the hosting environment with the verified public phone number, using international digits without a leading zero. Set the variable to an empty string to omit the public call link. Keep personal lines out of source control. Changing the number requires a fresh static build or refreshed Laravel configuration.
 - Set `KTYRA_SITE_URL` to the official HTTPS origin on static builds so the link preview image uses an absolute URL. For Laravel, configure `APP_URL` and the production host.
 - Run `npm run build:preview && node scripts/check-preview.mjs` with the same environment for both commands. Check phone and desktop navigation, call routing on a real device, brief export and the social preview before release.
 - The brief generator runs in the browser. It has no inbox, persistence or automated delivery. Enable a WhatsApp link only after the dedicated business number is active.

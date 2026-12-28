@@ -21,7 +21,7 @@ for (const [path, html] of pages) {
     checked++;
   }
 }
-const phone = (process.env.KTYRA_PHONE || '').replace(/[^0-9]/g,'');
+const phone = (process.env.KTYRA_PHONE ?? '2349077797626').replace(/[^0-9]/g,'');
 const contact = pages.get('/contact/');
 assert.equal(contact.includes('tel:'), Boolean(phone));
 if (phone) assert.ok(contact.includes('href="tel:+' + phone + '"'));

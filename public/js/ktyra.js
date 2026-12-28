@@ -35,7 +35,7 @@ const object = $('.object');
 if (object) {
   const stage = $('.stage');
   stage.addEventListener('pointermove', event => {
-    if (!motion.matches || event.pointerType !== 'mouse') return;
+    if (stage.closest('.still') || !motion.matches || event.pointerType !== 'mouse') return;
     const box = stage.getBoundingClientRect();
     object.style.setProperty('--x', ((event.clientX - box.left) / box.width - .5) * 27 + 'px');
     object.style.setProperty('--y', ((event.clientY - box.top) / box.height - .5) * 26 + 'px');
@@ -46,6 +46,7 @@ if (object) {
   });
 
   const finishes = document.querySelectorAll('.finishes button');
+  document.querySelector('.finishes').dataset.material = 'Cobalt';
   let selection;
   for (const button of finishes) {
     button.addEventListener('click', async () => {
@@ -58,6 +59,7 @@ if (object) {
       if (selection !== button) return;
       finishes.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       object.replaceChildren(next);
+      document.querySelector('.finishes').dataset.material = button.title.replace(' blue', '');
       next.style.animation = 'none';
       if (motion.matches) object.animate([
         {transform: 'translateY(-12px) rotate(-5deg) scale(.94)', opacity: .45},
@@ -151,4 +153,94 @@ if (reel) {
   reel.addEventListener('scroll', syncReel, {passive:true});
   window.addEventListener('resize',syncReel);
   syncReel();
+}
+
+// A continuous ribbon follows the K. Suspend it when the hero leaves view.
+const field = $('#field');
+if (field) {
+  const ctx = field.getContext('2d');
+  const hero = $('.hero'), pause = $('.pause');
+  let width, height, last=0, phase=0, raf=0;
+  let visible=true, paused=false, pointer=0, pull=0;
+  function draw() {
+    ctx.clearRect(0,0,width,height);
+    const mobile = width <= 740;
+    const base = height * (mobile ? .75 : .53);
+    const amp = Math.min(height*.42,width*.24);
+    const tone = ctx.createLinearGradient(0,0,width,0);
+    tone.addColorStop(0, mobile?'#2a73ff':'#0c225d');
+    tone.addColorStop(.34, mobile?'#7dccff':'#0f3290');
+    tone.addColorStop(.59,'#2574ff');
+    tone.addColorStop(.87,'#6db8ff');
+    tone.addColorStop(1,'#215df8');
+    ctx.strokeStyle=tone;
+    ctx.globalCompositeOperation='lighter';
+    for(let n=0;n<62;n++){
+      const f=n/61;
+      const y=base+(f-.5)*amp;
+      const swell=Math.sin(phase+f*2.8)*amp*.19+pull*amp;
+      ctx.beginPath();
+      ctx.moveTo(-1,base+amp*(.63+.48*f));
+      ctx.bezierCurveTo(width*.33,base+amp*(1.26-.66*f),width*.5,base-amp*(.15+f)+swell,width*.7,y+swell);
+      ctx.bezierCurveTo(width*.81,y+amp*.36+swell,width*.91,base+amp*(.37-f*1.42),width+1,base-amp*(.94-f*1.52)+swell);
+      ctx.lineWidth=n%15===0?1.3:.7;
+      ctx.globalAlpha=(mobile ? .48 : .33)*(.78+.22*Math.sin(phase+f*15));
+      ctx.stroke();
+    }
+    ctx.fillStyle='#85cfff';
+    for(let n=1;n<104;n++){
+      const x=((n*.618+phase*.005)%1)*width;
+      ctx.globalAlpha=(.27+.24*Math.sin(n+phase*2))*(mobile?1:x/width);
+      ctx.beginPath();
+      ctx.arc(x,base+Math.cos(31*n+phase*.24)*amp*1.24,n%6===0?1.5:.8,0,2*Math.PI);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';
+    ctx.globalAlpha=1;
+  }
+  function resizeField(){
+    const dpr=Math.min(devicePixelRatio,1.6);
+    width=field.clientWidth; height=field.clientHeight;
+    field.width=width*dpr;field.height=height*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+  function tick(now){
+    if(now-last>=32){
+      phase+=Math.min(65,now-last)*.00055;
+      last=now;pull+=(pointer-pull)*.09;
+      draw();
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  function sync(){
+    cancelAnimationFrame(raf);
+    pause.hidden=!motion.matches;
+    hero.classList.toggle('still',paused);
+    if(visible && motion.matches && !paused && !document.hidden) raf=requestAnimationFrame(tick);
+    else draw();
+  }
+  hero.addEventListener('pointermove', e=>{
+    if(e.pointerType==='mouse') pointer=(e.clientY/innerHeight-.5)*.65;
+  });
+  hero.addEventListener('pointerleave',()=>pointer=0);
+  pause.onclick=()=>{
+    paused=!paused;
+    pause.setAttribute('aria-label',paused?'Resume motion':'Pause motion');
+    pause.firstElementChild.textContent=paused?'▷':'II';
+    sync();
+  };
+  new ResizeObserver(resizeField).observe(field);
+  new IntersectionObserver(([item])=>{visible=item.isIntersecting;sync()}).observe(hero);
+  document.addEventListener('visibilitychange',sync);
+  motion.addEventListener('change',sync);
+  resizeField(); sync();
+}
+
+const film=$('dialog');
+if(film){
+  const video=film.querySelector('video');
+  $('#play').onclick=()=>{film.showModal();video.play().catch(()=>{});};
+  film.querySelector('button').onclick=()=>film.close();
+  film.addEventListener('close',()=>video.pause());
 }
