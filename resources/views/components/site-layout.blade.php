@@ -24,7 +24,7 @@
       <a href="{{ route('services') }}" @if(request()->routeIs('services'))aria-current="page"@endif>Services</a>
       <a href="{{ route('work') }}" @if(request()->routeIs('work'))aria-current="page"@endif>Work</a>
       <a href="{{ route('solutions') }}" @if(request()->routeIs('solutions'))aria-current="page"@endif>Solutions</a>
-      <a href="{{ route('home') }}#brands">Brands</a>
+      <a href="{{ route('home') }}#brands">Divisions</a>
       <a href="{{ route('academy') }}" @if(request()->routeIs('academy'))aria-current="page"@endif>Academy</a>
       <a href="{{ route('about') }}" @if(request()->routeIs('about'))aria-current="page"@endif>About</a>
     </nav>
@@ -38,7 +38,7 @@
     <div class="footgrid">
       <div><h2>Let’s build<br>something.</h2><a href="{{ route('contact') }}" class="pill white">Start a project</a></div>
       <div><h3>Explore</h3><a href="{{ route('services') }}" @if(request()->routeIs('services'))aria-current="page"@endif>Services</a><a href="{{ route('work') }}" @if(request()->routeIs('work'))aria-current="page"@endif>Our work</a><a href="{{ route('solutions') }}" @if(request()->routeIs('solutions'))aria-current="page"@endif>Solutions</a><a href="{{ route('academy') }}" @if(request()->routeIs('academy'))aria-current="page"@endif>Academy</a></div>
-      <div><h3>Company</h3><a href="{{ route('home') }}#brands">Our brands</a><a href="{{ route('about') }}" @if(request()->routeIs('about'))aria-current="page"@endif>About KTYRA</a><a href="{{ route('insights') }}" @if(request()->routeIs('insights'))aria-current="page"@endif>Field notes</a><a href="{{ route('contact') }}" @if(request()->routeIs('contact'))aria-current="page"@endif>Contact</a></div>
+      <div><h3>Company</h3><a href="{{ route('home') }}#brands">Our divisions</a><a href="{{ route('about') }}" @if(request()->routeIs('about'))aria-current="page"@endif>About KTYRA</a><a href="{{ route('insights') }}" @if(request()->routeIs('insights'))aria-current="page"@endif>Field notes</a><a href="{{ route('contact') }}" @if(request()->routeIs('contact'))aria-current="page"@endif>Contact</a></div>
     </div>
     <a class="mail" href="mailto:hello@ktyra.com">hello@ktyra.com <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></a><div class="signature" aria-hidden="true">KTYRA</div>
     <div class="credits"><span>© {{ date('Y') }} KTYRA Technologies Ltd</span><span>Nigeria &nbsp; <time id="clock"></time> WAT</span></div>

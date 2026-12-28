@@ -88,6 +88,16 @@ if (form) {
   const topic = $('#topic'), goal = $('#goal'), draft = $('#draft'), result = $('#result');
   const requested = new URLSearchParams(location.search).get('topic');
   if (Array.from(topic.options).some(option => option.value === requested)) topic.value = requested;
+  const examples = {
+    software: 'We need a booking site that accepts deposits and shows available rooms.',
+    ai: 'We want to prepare draft replies for our team to review.',
+    security: 'We need to review staff permissions and backup procedures.',
+    training: 'Our team needs hands-on practice with Excel and reporting.',
+    other: 'Tell us about your project or question.'
+  };
+  function example() { goal.placeholder = examples[topic.value]; }
+  example();
+  topic.addEventListener('change',example);
   form.addEventListener('input', () => {
     result.hidden = true;
     goal.setCustomValidity('');
@@ -101,9 +111,9 @@ if (form) {
     }
     draft.value = ['KTYRA project brief',topic.selectedOptions[0].textContent,'',goal.value.trim(),'',
       'Ideal timing: ' + ($('#date').value.trim() || 'Flexible')].join('\n');
-    $('#emailBrief').href = 'mailto:hello@ktyra.com?subject=Project%20brief&body=' + encodeURIComponent(draft.value);
+    $('#emailBrief').href = 'mailto:hello@ktyra.com?subject=' + encodeURIComponent('Project brief — ' + topic.selectedOptions[0].textContent) + '&body=' + encodeURIComponent(draft.value);
     $('#save').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(draft.value);
-    $('#result p').textContent = '';
+    $('#result p').textContent = 'Draft ready. Open your email app to review and send it.';
     result.hidden = false;
     draft.focus();
     draft.scrollTop = 0;

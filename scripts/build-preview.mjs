@@ -6,6 +6,8 @@ const source = (path) => readFileSync(join(root, path), 'utf8');
 const output = join(root, 'dist');
 const pages = {
   home: '',
+  technology: 'technology',
+  security: 'security-ai',
   services: 'services',
   work: 'work',
   solutions: 'solutions',

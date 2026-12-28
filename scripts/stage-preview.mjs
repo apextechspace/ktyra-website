@@ -7,5 +7,5 @@ for(const path of readdirSync('stage',{recursive:true}).filter(p=>p.endsWith('.h
   const file='stage/'+path;
   writeFileSync(file, readFileSync(file,'utf8')
     .replace('<head>', '<head>\n  <meta name="robots" content="noindex,nofollow">')
-    .replace(/((?:href|src|content|data-src)=")\/(?!\/)/g, '$1'+base));
+    .replace(/((?:href|src|poster|content|data-src)=")\/(?!\/)/g, '$1'+base));
 }

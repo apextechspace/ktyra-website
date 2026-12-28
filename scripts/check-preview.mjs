@@ -5,12 +5,12 @@ const pages = new Map(routes.map(route => {
   const path = route === '/' ? route : route + '/';
   return [path, readFileSync('dist' + path + 'index.html', 'utf8')];
 }));
-assert.equal(pages.size, 8);
+assert.equal(pages.size, 10);
 let checked = 0;
 for (const [path, html] of pages) {
   assert.equal(html.match(/<h1>/g)?.length, 1, path);
   assert.ok(!/\{\{|@if\(|@endif|<x-/.test(html), path);
-  for (const [, ref] of html.matchAll(/(?:href|src|data-src)="([^"]+)"/g)) {
+  for (const [, ref] of html.matchAll(/(?:href|src|poster|data-src)="([^"]+)"/g)) {
     if (ref.startsWith('mailto:') || ref.startsWith('tel:')) continue;
     const { pathname, hash, origin } = new URL(ref, 'https://example.org' + path);
     assert.equal(origin, 'https://example.org', ref);
